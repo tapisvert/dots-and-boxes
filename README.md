@@ -33,6 +33,8 @@ finger to draw it. Sliding away from the lines draws nothing.
   this device as the table".
 - A phone that locks or loses the wifi gets its seat back when the page is
   opened again.
+- If the computer is stopped in the middle of a game, `npm start` goes on with
+  it. `npm start -- --new` does not.
 - To try it alone, open `/?as=1` and `/?as=2` in two tabs.
 - `npm start -- --web-port 9000` picks another port, for a computer that is
   already running a game.
