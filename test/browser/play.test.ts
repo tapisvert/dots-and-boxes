@@ -41,6 +41,9 @@ async function sit(names: string[]) {
   const draw = async (e: Edge, off = 0.12) => {
     const version = table.version;
     const p = phones[state().turn];
+    // The page has to have caught up: it refuses to act on an old board.
+    const drawn = [...state().h, ...state().v].flat().filter((x) => x >= 0).length;
+    await p.waitForFunction((n) => document.querySelectorAll('.db-line').length === n, drawn);
     await p.waitForSelector('text=/Your turn|Draw again/');
     const box = (await p.locator('.db-paper svg').boundingBox()) as { x: number; y: number; width: number };
     const unit = box.width / (state().size + 0.7);
